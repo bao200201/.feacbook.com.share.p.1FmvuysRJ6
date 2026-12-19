@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Cá Nhân Facebook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #050505;
+        }
+        .navbar {
+            background: #fff;
+            height: 56px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            color: #1877f2;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-search {
+            background: #f0f2f5;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: none;
+            width: 55%;
+            outline: none;
+        }
+        .profile-header {
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .cover-photo {
+            width: 100%;
+            height: 180px;
+            background: #1877f2;
+            position: relative;
+        }
+        .cover-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-info {
+            padding: 0 16px 16px;
+            position: relative;
+            text-align: center;
+        }
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            margin-top: -65px;
+            position: relative;
+            object-fit: cover;
+            background: #ddd;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        .friend-count-sub {
+            color: #65676b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .profile-bio {
+            color: #050505;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #1877f2;
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #e4e6eb;
+            color: #050505;
+        }
+        .profile-tabs {
+            display: flex;
+            border-top: 1px solid #ced0d4;
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+        .tab {
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #65676b;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .tab.active {
+            color: #1877f2;
+            border-bottom: 3px solid #1877f2;
+        }
+        .container {
+            padding: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .card-title {
+            font-size: 17px;
+            font-weight: bold;
+        }
+        .card-subtitle {
+            color: #65676b;
+            font-size: 13px;
+        }
+        .intro-item {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #050505;
+        }
+        /* Lưới bạn bè */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .friend-item img {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .friend-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        /* Tạo bài viết */
+        .create-post-top {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .small-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .post-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #ccd0d5;
+            outline: none;
+            font-size: 14px;
+        }
+        .post-btn {
+            margin-top: 10px;
+            width: 100%;
+            background: #1877f2;
+            color: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* Bài viết */
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .post-author {
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .post-time {
+            font-size: 12px;
+            color: #65676b;
+        }
+        .post-content {
+            font-size: 15px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .post-image {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            max-height: 320px;
+            object-fit: cover;
+        }
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #65676b;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ced0d4;
+        }
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 8px;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: #65676b;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        .action-btn.liked {
+            color: #1877f2;
+        }
+        .comment-box {
+            background: #f0f2f5;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        .comment-author {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">facebook</div>
+        <input type="text" class="nav-search" placeholder="Tìm kiếm trên Facebook">
+    </div>
+
+    <div class="profile-header">
+        <div class="cover-photo">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Ảnh bìa">
+        </div>
+        <div class="profile-info">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300" alt="Avatar" class="avatar">
+            <div class="profile-name">Nguyễn Văn A</div>
+            <div class="friend-count-sub">500 bạn bè</div>
+            <div class="profile-bio">Yêu lập trình, thích đi du lịch và cà phê ☕</div>
+            <div class="profile-actions">
+                <button class="btn btn-primary">+ Thêm vào tin</button>
+                <button class="btn btn-secondary">Chỉnh sửa trang cá nhân</button>
+            </div>
+        </div>
+        <div class="profile-tabs">
+            <div class="tab active">Bài viết</div>
+            <div class="tab">Giới thiệu</div>
+            <div class="tab">Bạn bè</div>
+            <div class="tab">Ảnh</div>
+            <div class="tab">Video</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Giới thiệu -->
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 10px;">Giới thiệu</div>
+            <div class="intro-item">💼 Làm việc tại <b>Tự do</b></div>
+            <div class="intro-item">🏠 Sống tại <b>Vĩnh Long, Việt Nam</b></div>
+            <div class="intro-item">🎓 Từng học tại <b>Trường THPT</b></div>
+            <div class="intro-item">🕒 <b>Tham gia vào tháng 3 năm 2018</b></div>
+            <div class="intro-item">❤️ Độc thân</div>
+        </div>
+
+        <!-- Mục Bạn bè -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Bạn bè</div>
+                    <div class="card-subtitle">500 người bạn</div>
+                </div>
+                <span style="color:#1877f2; font-size:14px; font-weight:600;">Xem tất cả</span>
+            </div>
+            <div class="friends-grid">
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" alt="Bạn">
+                    <div class="friend-name">Minh Thư</div>
+                </div>
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="Bạn">
+                    <div class="friend-name">Hoàng Nam</div>
+                </div>
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200" alt="Bạn">
+                    <div class="friend-name">Ngọc Hân</div>
+                </div>
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Bạn">
+                    <div class="friend-name">Tuấn Kiệt</div>
+                </div>
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200" alt="Bạn">
+                    <div class="friend-name">Khánh Vy</div>
+                </div>
+                <div class="friend-item">
+                    <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200" alt="Bạn">
+                    <div class="friend-name">Đức Anh</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khung đăng bài -->
+        <div class="card">
+            <div class="create-post-top">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                <input type="text" id="newPostText" class="post-input" placeholder="Bạn đang nghĩ gì?">
+            </div>
+            <button class="post-btn" onclick="createPost()">Đăng bài</button>
+        </div>
+
+        <!-- Bảng tin -->
+        <div id="feed">
+                    <div class="card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                    <div>
+                        <div class="post-author">Nguyễn Văn A</div>
+                        <div class="post-time">20 ngày trước · 🌎</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    👑💎 V.IP TRỞ LẠI – Ư.U Đ.ÃI ĐÓN CHỜ, TH.ƯỞNG LÊN ĐẾN 1️⃣8️⃣8️⃣8️⃣8️⃣K 🎁✨
+
+🎟 M.Ã K.M: V.IP0️⃣1️⃣
+
+🎉 J8️⃣8️⃣ dành tặng ư.u đ.ãi đặc biệt cho những h.ộ.i v.i.ê.n V.IP từng đồng hành và nay quay trở lại. Với m.ức th.ưởng h.ấp d.ẫn tùy theo c.ấp V.IP hiện tại, t.ổn.g g.iá t.rị ư.u đ.ãi lên đến 1️⃣8️⃣8️⃣8️⃣8️⃣K, mang đến nhiều q.uy.ề.n l.ợi đáng mong đợi! ⭐️💰
+
+📌⭐️ Chương trình áp dụng cho h.ộ.i v.i.ê.n từ V.IP2️⃣ trở lên, không phát sinh g.ia.o d.ịc.h g.ửi t.iề.n trong 2️⃣0️⃣ ngày gần nhất. V.IP càng cao th.ưởng càng lớn.
+
+💰👑 V.IP trở lại – q.uà th.ưởng sẵn sàng! Nhanh tay tr.u.y c.ập J8️⃣8️⃣, khám phá ư.u đ.ãi dành riêng và nắm bắt c.ơ h.ội nh.ận th.ưởng lên đến 1️⃣8️⃣8️⃣8️⃣8️⃣K ngay hôm nay! 🎁🚀
+
+#J88 #ABCVIP #VIP88K #ThuongChaoMung #ThanhVienMoi #NhanNgay88K.
+                </div>
+                <img src="bai-viet-moi.png" class="post-image" alt="Ảnh bài viết">
+                <div class="post-stats">
+                    <span>👍 <span class="like-count">36</span> lượt thích</span>
+                    <span>36 bình luận</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">👍 Thích</button>
+                    <button class="action-btn" onclick="alert('Chức năng bình luận đang phát triển!')">💬 Bình luận</button>
+                    <button class="action-btn" onclick="alert('Đã sao chép liên kết!')">↗️ Chia sẻ</button>
+                </div>
+            </div>
+
+            <!-- Bài viết 1 (Gần đây) -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                    <div>
+                        <div class="post-author">Nguyễn Văn A</div>
+                        <div class="post-time">2 ngày trước · 🌎</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Cuối tuần làm ly cà phê sáng, nạp năng lượng cho tuần mới nào mọi người ☕✨
+                </div>
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" class="post-image" alt="Cà phê">
+                <div class="post-stats">
+                    <span>👍 <span class="like-count">84</span> lượt thích</span>
+                    <span>14 bình luận · 2 chia sẻ</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">👍 Thích</button>
+                    <button class="action-btn" onclick="alert('Chức năng bình luận đang phát triển!')">💬 Bình luận</button>
+                    <button class="action-btn" onclick="alert('Đã sao chép liên kết!')">↗️ Chia sẻ</button>
+                </div>
+                <div class="comment-box">
+                    <div class="comment-author">Hoàng Nam</div>
+                    Ngồi quán nào vậy ông, tí tui ghé ké với!
+                </div>
+            </div>
+
+            <!-- Bài viết 2 (Năm 2024) -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                    <div>
+                        <div class="post-author">Nguyễn Văn A</div>
+                        <div class="post-time">12 tháng 10, 2024 · 🌎</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Chuyến đi biển tuyệt vời cùng hội bạn thân. Nhìn lại ảnh vẫn thấy nhớ không khí hôm đó quá 🌊
+                </div>
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" class="post-image" alt="Biển">
+                <div class="post-stats">
+                    <span>👍 <span class="like-count">142</span> lượt thích</span>
+                    <span>28 bình luận · 5 chia sẻ</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">👍 Thích</button>
+                    <button class="action-btn" onclick="alert('Chức năng bình luận đang phát triển!')">💬 Bình luận</button>
+                    <button class="action-btn" onclick="alert('Đã sao chép liên kết!')">↗️ Chia sẻ</button>
+                </div>
+            </div>
+
+            <!-- Bài viết 3 (Năm 2022) -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                    <div>
+                        <div class="post-author">Nguyễn Văn A</div>
+                        <div class="post-time">15 tháng 8, 2022 · 🌎</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Cột mốc mới trong hành trình tự học lập trình! Cảm ơn tất cả mọi người đã luôn ủng hộ và động viên 💪
+                </div>
+                <div class="post-stats">
+                    <span>👍 <span class="like-count">215</span> lượt thích</span>
+                    <span>46 bình luận</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">👍 Thích</button>
+                    <button class="action-btn" onclick="alert('Chức năng bình luận đang phát triển!')">💬 Bình luận</button>
+                    <button class="action-btn" onclick="alert('Đã sao chép liên kết!')">↗️ Chia sẻ</button>
+                </div>
+                <div class="comment-box">
+                    <div class="comment-author">Minh Thư</div>
+                    Chúc mừng nha! Cố gắng phát huy nhé 🎉
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createPost() {
+            const input = document.getElementById('newPostText');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Vui lòng nhập nội dung bài viết!');
+                return;
+            }
+
+            const feed = document.getElementById('feed');
+            const newPost = document.createElement('div');
+            newPost.className = 'card';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" class="small-avatar" alt="Avatar">
+                    <div>
+                        <div class="post-author">Nguyễn Văn A</div>
+                        <div class="post-time">Vừa xong · 🌎</div>
+                    </div>
+                </div>
+                <div class="post-content">${text}</div>
+                <div class="post-stats">
+                    <span>👍 <span class="like-count">0</span> lượt thích</span>
+                    <span>0 bình luận</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">👍 Thích</button>
+                    <button class="action-btn" onclick="alert('Chức năng bình luận đang phát triển!')">💬 Bình luận</button>
+                    <button class="action-btn" onclick="alert('Đã sao chép liên kết!')">↗️ Chia sẻ</button>
+                </div>
+            `;
+
+            feed.prepend(newPost);
+            input.value = '';
+        }
+
+        function toggleLike(button) {
+            const card = button.closest('.card');
+            const countSpan = card.querySelector('.like-count');
+            let count = parseInt(countSpan.innerText);
+
+            if (button.classList.contains('liked')) {
+                button.classList.remove('liked');
+                count--;
+            } else {
+                button.classList.add('liked');
+                count++;
+            }
+            countSpan.innerText = count;
+        }
+    </script>
+
+</body>
+</html>
